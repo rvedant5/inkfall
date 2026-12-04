@@ -26,16 +26,17 @@ object GameConfig {
     const val MAX_CONTACT_ITERATIONS = 3
     const val SEGMENT_THICKNESS = 2f
 
-    // Drawing and ink (from SPEC)
+    // Drawing and ink (M2 values)
     const val INK_MAX = 100f
-    const val INK_COST_PER_UNIT = 1f
-    const val INK_REGEN_PER_SECOND = 2f
+    const val INK_PER_UNIT = 1.2f
+    const val INK_REGEN_PER_SEC = 8f
     const val ORB_INK_REFILL = 25f
     const val STROKE_VISUAL_WIDTH = 2f
-    const val STROKE_LIFETIME_SECONDS = 3f
+    const val STROKE_LIFETIME = 3f
     const val STROKE_FADE_SECONDS = 0.5f
     const val MAX_LIVE_STROKES = 6
-    const val RDP_TOLERANCE = 1f
+    const val MIN_POINT_SPACING = 1f
+    const val STROKE_SIMPLIFY_TOLERANCE = 1f
 
     // Course generation (chunk height from SPEC)
     const val CHUNK_HEIGHT = 60f
@@ -48,15 +49,13 @@ object GameConfig {
     // Scoring
     const val SCORE_PER_ORB = 5
 
-    // M1 temporary demo scene (replaced in M2)
-    const val M1_BALL_START_X = 40f
-    const val M1_BALL_START_Y = 8f
-    const val M1_DIAGONAL_AX = 10f
-    const val M1_DIAGONAL_AY = 60f
-    const val M1_DIAGONAL_BX = 60f
-    const val M1_DIAGONAL_BY = 90f
-    const val M1_HORIZONTAL_AX = 5f
-    const val M1_HORIZONTAL_AY = 125f
-    const val M1_HORIZONTAL_BX = 50f
-    const val M1_HORIZONTAL_BY = 125f
+    // M2 sandbox
+    const val SANDBOX_BALL_START_X = 50f
+    const val SANDBOX_BALL_START_Y = 8f
+
+    // HUD and rendering
+    const val HUD_MARGIN_DP = 16f
+    const val HUD_BAR_WIDTH_FRACTION = 0.62f
+    const val HUD_BAR_HEIGHT_DP = 8f
+    const val BALL_GLOW_SCALE = 2.2f
 }
