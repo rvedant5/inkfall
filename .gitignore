@@ -1,0 +1,33 @@
+# Management files — never committed
+_mgmt/
+docs/
+HANDOFF.md
+STATE.md
+SPEC.md
+ARCHITECTURE.md
+prompts/
+
+# Build outputs
+build/
+app/build/
+.gradle/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.log
+
+# IDE / local config
+.idea/
+*.iml
+local.properties
+
+# Keystores
+*.jks
+*.keystore
+
+.DS_Store
