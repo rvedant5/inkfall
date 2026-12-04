@@ -15,12 +15,16 @@ object GameConfig {
     const val BALL_RADIUS = 3f
     const val DEPTH_UNITS_PER_METER = 10f
 
-    // Physics (placeholder values until the M6 tuning pass)
+    // Physics (tuned in the M6 tuning pass)
     const val GRAVITY = 180f
     const val MAX_FALL_SPEED = 70f
     const val RESTITUTION = 0.55f
-    const val TANGENTIAL_FRICTION = 0.02f
-    const val MAX_SUBSTEP_DISTANCE_FACTOR = 0.5f
+    const val FRICTION = 0.02f
+    const val REST_SPEED_THRESHOLD = 20f
+    const val SUBSTEP_DISTANCE_FACTOR = 0.5f
+    const val MAX_SUBSTEPS = 16
+    const val MAX_CONTACT_ITERATIONS = 3
+    const val SEGMENT_THICKNESS = 2f
 
     // Drawing and ink (from SPEC)
     const val INK_MAX = 100f
@@ -44,6 +48,15 @@ object GameConfig {
     // Scoring
     const val SCORE_PER_ORB = 5
 
-    // M0 placeholder: falling circle speed so the game loop is visibly alive.
-    const val M0_BALL_FALL_SPEED = 18f
+    // M1 temporary demo scene (replaced in M2)
+    const val M1_BALL_START_X = 40f
+    const val M1_BALL_START_Y = 8f
+    const val M1_DIAGONAL_AX = 10f
+    const val M1_DIAGONAL_AY = 60f
+    const val M1_DIAGONAL_BX = 60f
+    const val M1_DIAGONAL_BY = 90f
+    const val M1_HORIZONTAL_AX = 5f
+    const val M1_HORIZONTAL_AY = 125f
+    const val M1_HORIZONTAL_BX = 50f
+    const val M1_HORIZONTAL_BY = 125f
 }
