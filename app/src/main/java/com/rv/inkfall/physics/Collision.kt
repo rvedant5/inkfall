@@ -21,6 +21,21 @@ object Collision {
         )
     }
 
+    fun circleHitsTriangle(ball: Ball, triangle: Triangle): Boolean {
+        val cx = ball.x
+        val cy = ball.y
+        val r = ball.radius
+
+        // Inside the triangle.
+        if (pointInTriangle(cx, cy, triangle)) return true
+
+        // Touching an edge or vertex counts as a hit.
+        val rSq = r * r
+        return distanceSqPointToSegment(cx, cy, triangle.ax, triangle.ay, triangle.bx, triangle.by) <= rSq ||
+            distanceSqPointToSegment(cx, cy, triangle.bx, triangle.by, triangle.cx, triangle.cy) <= rSq ||
+            distanceSqPointToSegment(cx, cy, triangle.cx, triangle.cy, triangle.ax, triangle.ay) <= rSq
+    }
+
     fun circleVsSegment(ball: Ball, segment: Segment): Contact? {
         val t = closestT(ball.x, ball.y, segment)
         val cx = segment.ax + (segment.bx - segment.ax) * t
@@ -89,6 +104,38 @@ object Collision {
         if (lengthSq <= EPSILON) return 0f
         val t = ((px - segment.ax) * abx + (py - segment.ay) * aby) / lengthSq
         return t.coerceIn(0f, 1f)
+    }
+
+    private fun pointInTriangle(px: Float, py: Float, t: Triangle): Boolean {
+        val d1 = cross(t.ax, t.ay, t.bx, t.by, px, py)
+        val d2 = cross(t.bx, t.by, t.cx, t.cy, px, py)
+        val d3 = cross(t.cx, t.cy, t.ax, t.ay, px, py)
+        val hasNeg = d1 < -EPSILON || d2 < -EPSILON || d3 < -EPSILON
+        val hasPos = d1 > EPSILON || d2 > EPSILON || d3 > EPSILON
+        return !(hasNeg && hasPos)
+    }
+
+    private fun cross(ax: Float, ay: Float, bx: Float, by: Float, cx: Float, cy: Float): Float =
+        (bx - ax) * (cy - ay) - (by - ay) * (cx - ax)
+
+    private fun distanceSqPointToSegment(
+        px: Float,
+        py: Float,
+        ax: Float,
+        ay: Float,
+        bx: Float,
+        by: Float
+    ): Float {
+        val abx = bx - ax
+        val aby = by - ay
+        val lengthSq = abx * abx + aby * aby
+        val t = if (lengthSq <= EPSILON) 0f else
+            (((px - ax) * abx + (py - ay) * aby) / lengthSq).coerceIn(0f, 1f)
+        val qx = ax + abx * t
+        val qy = ay + aby * t
+        val dx = px - qx
+        val dy = py - qy
+        return dx * dx + dy * dy
     }
 
     private const val EPSILON = 1e-6f

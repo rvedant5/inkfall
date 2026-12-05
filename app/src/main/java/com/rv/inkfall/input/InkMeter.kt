@@ -38,6 +38,10 @@ class InkMeter(
         value = (value + amount).coerceIn(0f, maxValue)
     }
 
+    fun reset() {
+        value = maxValue
+    }
+
     private companion object {
         const val EPSILON = 1e-4f
     }

@@ -11,6 +11,7 @@ import kotlin.math.sqrt
 class PhysicsWorld(
     val ball: Ball,
     val segments: MutableList<Segment> = mutableListOf(),
+    val staticSegments: MutableList<Segment> = mutableListOf(),
     private val gravity: Float = GameConfig.GRAVITY,
     private val maxFallSpeed: Float = GameConfig.MAX_FALL_SPEED
 ) {
@@ -30,15 +31,25 @@ class PhysicsWorld(
         repeat(steps) {
             ball.x += ball.vx * subDt
             ball.y += ball.vy * subDt
-            resolveContacts()
+            val nearDistance = ball.radius + speed * subDt + BROADPHASE_MARGIN
+            resolveContacts(nearDistance)
         }
     }
 
-    private fun resolveContacts() {
+    private fun resolveContacts(nearDistance: Float) {
         repeat(GameConfig.MAX_CONTACT_ITERATIONS) {
             var touched = false
 
             for (segment in segments) {
+                val contact = Collision.circleVsSegment(ball, segment)
+                if (contact != null) {
+                    Collision.resolve(ball, contact)
+                    touched = true
+                }
+            }
+
+            for (segment in staticSegments) {
+                if (!isNear(ball, segment, nearDistance)) continue
                 val contact = Collision.circleVsSegment(ball, segment)
                 if (contact != null) {
                     Collision.resolve(ball, contact)
@@ -54,5 +65,20 @@ class PhysicsWorld(
 
             if (!touched) return
         }
+    }
+
+    private fun isNear(ball: Ball, segment: Segment, distance: Float): Boolean {
+        val minX = minOf(segment.ax, segment.bx) - segment.collisionRadius
+        val maxX = maxOf(segment.ax, segment.bx) + segment.collisionRadius
+        val minY = minOf(segment.ay, segment.by) - segment.collisionRadius
+        val maxY = maxOf(segment.ay, segment.by) + segment.collisionRadius
+        return ball.x >= minX - distance &&
+            ball.x <= maxX + distance &&
+            ball.y >= minY - distance &&
+            ball.y <= maxY + distance
+    }
+
+    private companion object {
+        const val BROADPHASE_MARGIN = 1.5f
     }
 }

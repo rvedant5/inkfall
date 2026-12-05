@@ -38,24 +38,42 @@ object GameConfig {
     const val MIN_POINT_SPACING = 1f
     const val STROKE_SIMPLIFY_TOLERANCE = 1f
 
-    // Course generation (chunk height from SPEC)
+    // Course generation
     const val CHUNK_HEIGHT = 60f
-    const val CHUNK_SPAWN_AHEAD = 120f
-    const val CHUNK_DELETE_ABOVE = 60f
+    const val GENERATE_AHEAD_FACTOR = 1.5f
+    const val CULL_MARGIN = 60f
+    const val MIN_GAP_DIAMETERS = 4f
+    const val VALIDATOR_CELL_SIZE = 2f
+    const val TIER2_DEPTH = 150f
+    const val TIER3_DEPTH = 450f
+    const val LEDGE_THICKNESS = 2.5f
+    const val SPIKE_HALF_WIDTH = 3.5f
+    const val SPIKE_HEIGHT = 8f
 
     // Camera
     const val CAMERA_BALL_SCREEN_FRACTION = 0.35f
+    const val CAMERA_SMOOTHING = 0.12f
 
     // Scoring
     const val SCORE_PER_ORB = 5
 
-    // M2 sandbox
-    const val SANDBOX_BALL_START_X = 50f
-    const val SANDBOX_BALL_START_Y = 8f
+    // Run start
+    const val BALL_START_X = 50f
+    const val BALL_START_Y = 8f
+
+    // Bullet time
+    const val TIME_SCALE_WHILE_DRAWING = 0.5f
+    const val TIME_SCALE_EASE_SECONDS = 0.1f
 
     // HUD and rendering
     const val HUD_MARGIN_DP = 16f
     const val HUD_BAR_WIDTH_FRACTION = 0.62f
     const val HUD_BAR_HEIGHT_DP = 8f
     const val BALL_GLOW_SCALE = 2.2f
+    const val WALL_STROKE_WIDTH = 1.2f
+    const val DEAD_OVERLAY_ALPHA = 0.45f
+    const val BULLET_TIME_OVERLAY_ALPHA = 0.18f
+    const val SPIKE_COLOR_ARGB: Long = 0xFFFF6A5AL
+    const val LEDGE_COLOR_ARGB: Long = 0xFF8BE7FFL
+    const val WALL_COLOR_ARGB: Long = 0xFF2CE8D0L
 }
