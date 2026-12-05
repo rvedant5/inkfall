@@ -27,76 +27,55 @@ data class ChunkTemplate(
 object ChunkTemplates {
 
     private val all: List<ChunkTemplate> = listOf(
+        // Tier 1: easy, wide open.
         ChunkTemplate(
             id = 1,
             tier = 1,
-            ledges = listOf(
-                Ledge(18f, 24f, 58f, 24f),
-                Ledge(48f, 44f, 84f, 44f)
-            )
+            ledges = listOf(Ledge(20f, 30f, 80f, 30f))
         ),
         ChunkTemplate(
             id = 2,
             tier = 1,
-            ledges = listOf(Ledge(28f, 34f, 72f, 38f)),
+            ledges = listOf(Ledge(0f, 32f, 45f, 32f)),
             spikes = listOf(spikeUp(90f, 52f))
         ),
         ChunkTemplate(
             id = 3,
             tier = 1,
-            ledges = listOf(Ledge(10f, 42f, 72f, 42f)),
-            spikes = listOf(spikeDown(86f, 18f))
+            ledges = listOf(Ledge(55f, 34f, 100f, 34f)),
+            spikes = listOf(spikeDown(10f, 12f))
         ),
+        // Tier 2: medium, clear side gaps.
         ChunkTemplate(
             id = 4,
             tier = 2,
-            ledges = listOf(
-                Ledge(8f, 24f, 36f, 24f),
-                Ledge(64f, 44f, 92f, 44f)
-            ),
-            spikes = listOf(
-                spikeDown(8f, 18f),
-                spikeDown(22f, 18f),
-                spikeUp(78f, 52f),
-                spikeUp(92f, 52f)
-            )
+            ledges = listOf(Ledge(0f, 30f, 35f, 30f), Ledge(65f, 42f, 100f, 42f)),
+            spikes = listOf(spikeDown(10f, 12f), spikeDown(22f, 12f))
         ),
         ChunkTemplate(
             id = 5,
             tier = 2,
-            ledges = listOf(Ledge(30f, 44f, 70f, 44f)),
-            spikes = listOf(
-                spikeDown(50f, 18f),
-                spikeUp(36f, 52f),
-                spikeUp(64f, 52f)
-            )
+            ledges = listOf(Ledge(30f, 34f, 70f, 34f)),
+            spikes = listOf(spikeUp(15f, 52f), spikeDown(85f, 12f))
         ),
         ChunkTemplate(
             id = 6,
             tier = 2,
-            ledges = listOf(
-                Ledge(10f, 24f, 42f, 30f),
-                Ledge(58f, 36f, 90f, 42f)
-            ),
-            spikes = listOf(spikeUp(50f, 52f))
+            ledges = listOf(Ledge(10f, 40f, 55f, 36f)),
+            spikes = listOf(spikeUp(85f, 52f))
         ),
+        // Tier 3: harder but still passable (wide gaps).
         ChunkTemplate(
             id = 7,
             tier = 3,
-            ledges = listOf(
-                Ledge(14f, 22f, 62f, 28f),
-                Ledge(46f, 42f, 86f, 36f)
-            ),
-            spikes = listOf(spikeDown(86f, 18f))
+            ledges = listOf(Ledge(0f, 28f, 40f, 32f), Ledge(60f, 32f, 100f, 28f)),
+            spikes = listOf(spikeUp(50f, 52f))
         ),
         ChunkTemplate(
             id = 8,
             tier = 3,
-            ledges = listOf(
-                Ledge(8f, 38f, 42f, 38f),
-                Ledge(58f, 38f, 92f, 38f)
-            ),
-            spikes = listOf(spikeDown(50f, 18f), spikeUp(50f, 52f))
+            ledges = listOf(Ledge(20f, 24f, 60f, 24f), Ledge(40f, 44f, 80f, 44f)),
+            spikes = listOf(spikeDown(90f, 12f))
         )
     )
 
