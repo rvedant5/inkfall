@@ -185,8 +185,9 @@ fun GameScreen(modifier: Modifier = Modifier) {
 
             val ballPos = cam.worldToScreen(engine.world.ball.x, engine.world.ball.y)
             val radius = GameConfig.BALL_RADIUS * scale
-            drawCircle(ballColor.copy(alpha = 0.22f), radius * GameConfig.BALL_GLOW_SCALE, ballPos)
-            drawCircle(ballColor, radius, ballPos)
+            val center = Offset(ballPos.x, ballPos.y)
+            drawCircle(ballColor.copy(alpha = 0.22f), radius * GameConfig.BALL_GLOW_SCALE, center)
+            drawCircle(ballColor, radius, center)
 
             if (drawing && scaler.scale < 1f) {
                 drawRect(Color.Black.copy(alpha = GameConfig.BULLET_TIME_OVERLAY_ALPHA))
