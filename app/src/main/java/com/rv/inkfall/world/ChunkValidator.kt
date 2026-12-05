@@ -13,14 +13,15 @@ import kotlin.math.sqrt
 object ChunkValidator {
 
     fun isPassable(template: ChunkTemplate, mirrored: Boolean = false): Boolean {
+        val t = if (mirrored) template.mirrored() else template
         val cell = GameConfig.VALIDATOR_CELL_SIZE
         val cols = ceil(GameConfig.WORLD_WIDTH / cell).toInt()
         val rows = ceil(GameConfig.CHUNK_HEIGHT / cell).toInt()
         val blocked = Array(rows) { BooleanArray(cols) }
 
         val inflation = GameConfig.MIN_GAP_DIAMETERS * GameConfig.BALL_RADIUS
-        val ledges = template.ledges.map { l -> if (mirrored) l.mirrored() else l }
-        val spikes = template.spikes.map { if (mirrored) it.mirrored() else it }
+        val ledges = t.ledges
+        val spikes = t.spikes
 
         for (ledge in ledges) {
             markCapsule(blocked, ledge.ax, ledge.ay, ledge.bx, ledge.by, ledge.thickness * 0.5f + inflation, cell)

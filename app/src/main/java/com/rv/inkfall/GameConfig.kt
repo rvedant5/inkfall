@@ -42,13 +42,22 @@ object GameConfig {
     const val CHUNK_HEIGHT = 60f
     const val GENERATE_AHEAD_FACTOR = 1.5f
     const val CULL_MARGIN = 60f
-    const val MIN_GAP_DIAMETERS = 4f
+    const val MIN_GAP_DIAMETERS = 3f
     const val VALIDATOR_CELL_SIZE = 2f
     const val TIER2_DEPTH = 150f
     const val TIER3_DEPTH = 450f
     const val LEDGE_THICKNESS = 2.5f
     const val SPIKE_HALF_WIDTH = 3.5f
     const val SPIKE_HEIGHT = 8f
+    const val MIN_LEDGE_SLOPE_DEG = 15f
+    const val MAX_LEDGE_SLOPE_DEG = 35f
+    const val LEDGE_POCKET_DISTANCE = 9f
+
+    // Anti-stall
+    const val STALL_SPEED = 8f
+    const val STALL_SECONDS = 1.0f
+    const val STALL_POP_UP_SPEED = 30f
+    const val STALL_POP_SIDE_SPEED = 18f
 
     // Camera
     const val CAMERA_BALL_SCREEN_FRACTION = 0.35f

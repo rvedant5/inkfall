@@ -106,7 +106,7 @@ fun GameScreen(modifier: Modifier = Modifier) {
                         scaler.update(drawing && engine.phase == GamePhase.PLAYING, elapsed)
                         var steps = timestep.advance((elapsed * scaler.scale).toDouble())
                         while (steps > 0) {
-                            engine.step(fixedDt, cam.worldHeight, cam.cameraY)
+                            engine.step(fixedDt, cam.worldHeight, cam.cameraY, drawing)
                             cam.follow(engine.world.ball.y, fixedDt)
                             steps--
                         }
@@ -124,6 +124,7 @@ fun GameScreen(modifier: Modifier = Modifier) {
                         detectTapGestures {
                             drawing = false
                             engine.restart(cam.worldHeight, Random.nextLong())
+                            cam.snapTo(engine.world.ball.y)
                             frameTick++
                         }
                     } else {
@@ -213,6 +214,7 @@ fun GameScreen(modifier: Modifier = Modifier) {
             onClick = {
                 drawing = false
                 engine.restart(cam.worldHeight, Random.nextLong())
+                cam.snapTo(engine.world.ball.y)
                 frameTick++
             },
             modifier = Modifier.align(Alignment.TopEnd).padding(GameConfig.HUD_MARGIN_DP.dp)

@@ -7,6 +7,7 @@ import com.rv.inkfall.physics.Ball
 import com.rv.inkfall.physics.Collision
 import com.rv.inkfall.physics.PhysicsWorld
 import com.rv.inkfall.world.WorldGenerator
+import kotlin.math.sqrt
 import kotlin.random.Random
 
 enum class GamePhase { PLAYING, DEAD }
@@ -26,6 +27,8 @@ class GameEngine(initialSeed: Long = Random.nextLong()) {
     var depthMeters: Int = 0
         private set
 
+    internal var stallSeconds: Float = 0f
+
     fun start(viewHeight: Float, seed: Long = Random.nextLong()) {
         generator = WorldGenerator(seed)
         phase = GamePhase.PLAYING
@@ -33,12 +36,13 @@ class GameEngine(initialSeed: Long = Random.nextLong()) {
         ink.reset()
         strokes.clear()
         builder.clear()
+        stallSeconds = 0f
         generator.ensureAhead(0f, viewHeight)
         syncStaticWorld()
         updateDepth()
     }
 
-    fun step(dt: Float, viewHeight: Float, cameraY: Float = 0f) {
+    fun step(dt: Float, viewHeight: Float, cameraY: Float = 0f, drawing: Boolean = false) {
         if (phase != GamePhase.PLAYING) return
 
         ink.regen(dt)
@@ -49,6 +53,7 @@ class GameEngine(initialSeed: Long = Random.nextLong()) {
 
         world.step(dt)
         updateDepth()
+        applyAntiStall(dt, drawing)
 
         for (spike in generator.spikes()) {
             if (Collision.circleHitsTriangle(world.ball, spike)) {
@@ -57,6 +62,26 @@ class GameEngine(initialSeed: Long = Random.nextLong()) {
                 world.ball.vy = 0f
                 return
             }
+        }
+    }
+
+    internal fun applyAntiStall(dt: Float, drawing: Boolean) {
+        if (drawing) {
+            stallSeconds = 0f
+            return
+        }
+        val speed = sqrt(world.ball.vx * world.ball.vx + world.ball.vy * world.ball.vy)
+        if (speed < GameConfig.STALL_SPEED) {
+            stallSeconds += dt
+            if (stallSeconds >= GameConfig.STALL_SECONDS) {
+                val pushRight = world.ball.x < GameConfig.WORLD_WIDTH * 0.5f
+                val side = if (pushRight) 1f else -1f
+                world.ball.vy = GameConfig.STALL_POP_UP_SPEED
+                world.ball.vx += side * GameConfig.STALL_POP_SIDE_SPEED
+                stallSeconds = 0f
+            }
+        } else {
+            stallSeconds = 0f
         }
     }
 
