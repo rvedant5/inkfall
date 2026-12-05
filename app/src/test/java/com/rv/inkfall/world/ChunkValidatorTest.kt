@@ -11,8 +11,8 @@ class ChunkValidatorTest {
     @Test
     fun allTemplatesPassNormalAndMirrored() {
         for (template in ChunkTemplates.all()) {
-            assertTrue("template ${template.id} normal", ChunkValidator.isPassable(template, false))
-            assertTrue("template ${template.id} mirrored", ChunkValidator.isPassable(template, true))
+            assertTrue("template ${template.id} normal should be passable", ChunkValidator.isPassable(template, false))
+            assertTrue("template ${template.id} mirrored should be passable", ChunkValidator.isPassable(template, true))
         }
     }
 

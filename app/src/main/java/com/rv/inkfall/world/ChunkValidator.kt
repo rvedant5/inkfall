@@ -19,7 +19,7 @@ object ChunkValidator {
         val blocked = Array(rows) { BooleanArray(cols) }
 
         val inflation = GameConfig.MIN_GAP_DIAMETERS * GameConfig.BALL_RADIUS
-        val ledges = template.ledges.map { it.let { l -> if (mirrored) l.mirrored() else l } }
+        val ledges = template.ledges.map { l -> if (mirrored) l.mirrored() else l }
         val spikes = template.spikes.map { if (mirrored) it.mirrored() else it }
 
         for (ledge in ledges) {
@@ -29,7 +29,23 @@ object ChunkValidator {
             markTriangle(blocked, spike, inflation, cell)
         }
 
+        // Safe connection margins: templates guarantee top/bottom 6 units are clear.
+        clearSafeMargin(blocked, cell, top = true)
+        clearSafeMargin(blocked, cell, top = false)
+
         return hasPath(blocked)
+    }
+
+    private fun clearSafeMargin(blocked: Array<BooleanArray>, cell: Float, top: Boolean) {
+        val marginRows = (SAFE_MARGIN_UNITS / cell).toInt().coerceAtLeast(1)
+        val rows = blocked.indices
+        val range = if (top) 0 until min(marginRows, blocked.size) else
+            max(blocked.size - marginRows, 0) until blocked.size
+        for (y in range) {
+            for (x in blocked[y].indices) {
+                blocked[y][x] = false
+            }
+        }
     }
 
     private fun hasPath(blocked: Array<BooleanArray>): Boolean {
@@ -169,4 +185,5 @@ object ChunkValidator {
     }
 
     private const val EPS = 1e-6f
+    private const val SAFE_MARGIN_UNITS = 6f
 }
