@@ -18,15 +18,13 @@ object LedgeRules {
     fun hasBadPocket(ledges: List<Ledge>): Boolean {
         val limit = GameConfig.LEDGE_POCKET_DISTANCE
         for (ledge in ledges) {
-            for (point in listOf(ledge.ax to ledge.ay, ledge.bx to ledge.by)) {
-                val x = point.first
-                val y = point.second
-                if (x < limit || x > GameConfig.WORLD_WIDTH - limit) {
-                    // Near a wall: disallow if the ledge slopes into that wall.
-                    val slopesIntoLeft = x < limit && slopesTowardWall(ledge, leftWall = true)
-                    val slopesIntoRight = x > GameConfig.WORLD_WIDTH - limit && slopesTowardWall(ledge, leftWall = false)
-                    if (slopesIntoLeft || slopesIntoRight) return true
-                }
+            // Check both endpoints for wall-pocket: endpoint near wall and ledge goes inward+down toward wall side.
+            val points = listOf(ledge.ax to ledge.ay, ledge.bx to ledge.by)
+            for (p in points) {
+                val nearLeft = p.first < limit
+                val nearRight = p.first > GameConfig.WORLD_WIDTH - limit
+                if (nearLeft && slopesTowardWall(ledge, leftWall = true)) return true
+                if (nearRight && slopesTowardWall(ledge, leftWall = false)) return true
             }
         }
         for (i in ledges.indices) {
@@ -41,12 +39,10 @@ object LedgeRules {
         template.ledges.all { isAngleAllowed(it) } && !hasBadPocket(template.ledges)
 
     private fun slopesTowardWall(ledge: Ledge, leftWall: Boolean): Boolean {
-        // Lower endpoint closer to that wall than the higher endpoint means it slopes into wall.
-        val a = ledge.ax to ledge.ay
-        val b = ledge.bx to ledge.by
-        val low = if (a.second >= b.second) a else b
-        val high = if (a.second >= b.second) b else a
-        return if (leftWall) low.first < high.first else low.first > high.first
+        // Pocket if the lower endpoint is closer to that wall than the upper endpoint.
+        val (low, high) = if (ledge.ay >= ledge.by) (ledge.ax to ledge.ay) to (ledge.bx to ledge.by)
+        else (ledge.bx to ledge.by) to (ledge.ax to ledge.ay)
+        return if (leftWall) low.first <= high.first + 0.001f else low.first >= high.first - 0.001f
     }
 
     private fun formsPocket(a: Ledge, b: Ledge, limit: Float): Boolean {

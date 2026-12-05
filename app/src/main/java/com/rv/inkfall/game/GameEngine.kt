@@ -76,7 +76,7 @@ class GameEngine(initialSeed: Long = Random.nextLong()) {
             if (stallSeconds >= GameConfig.STALL_SECONDS) {
                 val pushRight = world.ball.x < GameConfig.WORLD_WIDTH * 0.5f
                 val side = if (pushRight) 1f else -1f
-                world.ball.vy = GameConfig.STALL_POP_UP_SPEED
+                world.ball.vy = -GameConfig.STALL_POP_UP_SPEED
                 world.ball.vx += side * GameConfig.STALL_POP_SIDE_SPEED
                 stallSeconds = 0f
             }

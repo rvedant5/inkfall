@@ -27,7 +27,7 @@ class AntiStallTest {
 
         // cross threshold
         repeat(4) { engine.applyAntiStall(dt, drawing = false) }
-        assertTrue(engine.world.ball.vy > 0f) // nudged downward to unstick
+        assertTrue(engine.world.ball.vy < 0f) // upward pop
         assertTrue(abs(engine.world.ball.vx) > 0f)
         assertEquals(0f, engine.stallSeconds, 0.001f)
     }

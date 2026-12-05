@@ -22,14 +22,19 @@ class LedgeRulesTest {
     }
 
     @Test
-    fun steepButNotVerticalIsAllowed() {
-        assertTrue(LedgeRules.isAngleAllowed(Ledge(10f, 10f, 20f, 28f))) // ~29 deg
+    fun tooSteepIsRejected() {
+        assertFalse(LedgeRules.isAngleAllowed(Ledge(10f, 10f, 20f, 28f))) // ~61 deg
+    }
+
+    @Test
+    fun moderateSlopeIsAllowed() {
+        assertTrue(LedgeRules.isAngleAllowed(Ledge(10f, 10f, 40f, 24f))) // ~25 deg
     }
 
     @Test
     fun pocketNearWallIsRejected() {
-        // slopes down into left wall
-        val bad = listOf(Ledge(2f, 20f, 20f, 30f))
+        // lower endpoint near left wall, slopes down into wall
+        val bad = listOf(Ledge(20f, 20f, 2f, 30f))
         assertTrue(LedgeRules.hasBadPocket(bad))
     }
 
